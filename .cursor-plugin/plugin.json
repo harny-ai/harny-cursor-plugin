@@ -1,0 +1,23 @@
+{
+  "name": "harny",
+  "displayName": "Harny",
+  "version": "0.1.0",
+  "description": "Per-user memory, connected accounts, permitted actions and the action record for your agents.",
+  "author": {
+    "name": "Harny",
+    "url": "https://harny.ai"
+  },
+  "homepage": "https://harny.ai",
+  "repository": "https://github.com/harny-ai/harny-cursor-plugin",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "memory",
+    "per-user memory",
+    "connected accounts",
+    "actions",
+    "action record",
+    "agent harness",
+    "mcp"
+  ]
+}

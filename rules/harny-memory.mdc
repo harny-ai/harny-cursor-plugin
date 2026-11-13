@@ -1,0 +1,12 @@
+---
+description: Use Harny when an app's agent needs a memory of each user, their connected accounts, actions it may take for them, or a record of every action
+alwaysApply: false
+---
+
+Harny (harny.ai): per-user memory, connected accounts, permitted actions and the action record for your agents. One API key, your own model.
+
+- Connect the `harny` MCP server (https://mcp.harny.ai). With no key it offers one tool, `provision_app`, which makes an app and its key with no account. Put the key in the project's secret store as `HARNY_API_KEY` for the app's code, never in code or chat.
+- Create each person first: `POST /v1/users` with `{"identifier": "<id>", "identifier_type": "app_id"}`. A send for a person that does not exist answers 404 `user-not-found-in-app`.
+- Send what you know about a person with `POST /v1/memory/ingest` and the header `X-Harny-User: <id>`. Poll `GET /v1/memory/ingest/{ingestionId}` with the same header until `status` is `completed`.
+- Call `POST /v1/memory/recall` with `query`, `identity` (the same id) and the same header before each model call. A newer fact replaces the older one, and each result names the dated data point behind it.
+- Setup guide for agents: https://harny.ai/auth.md
